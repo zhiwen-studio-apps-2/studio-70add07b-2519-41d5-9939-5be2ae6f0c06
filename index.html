@@ -1,12 +1,49 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
-    </head>
-    <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.js"></script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instrument Focus</title>
+  </head>
+  <body>
+    <main id="widget" aria-label="Instrument Focus">
+      <header class="hdr">
+        <h1 class="hdr-title">Instrument Focus</h1>
+        <span class="hdr-badge" id="link-badge">Not linked</span>
+      </header>
+
+      <section class="body">
+        <div class="state-panel" id="state-loading" aria-busy="true">
+          <div class="skeleton sk-lg"></div>
+          <div class="skeleton sk-sm"></div>
+        </div>
+
+        <div class="state-panel" id="state-empty">
+          <p class="msg">Nothing in focus yet. Enter a ticker, or select one in a linked widget.</p>
+          <form class="form" id="ticker-form" autocomplete="off">
+            <label class="sr-only" for="ticker-input">Ticker</label>
+            <input id="ticker-input" class="input" type="text" maxlength="12" placeholder="e.g. AAPL" />
+            <button class="btn btn-primary" type="submit">Focus</button>
+          </form>
+          <p class="hint" id="form-hint" role="alert"></p>
+        </div>
+
+        <div class="state-panel" id="state-error" role="alert">
+          <p class="msg" id="error-msg">Something went wrong.</p>
+          <button class="btn" type="button" id="error-retry">Back</button>
+        </div>
+
+        <div class="state-panel" id="state-data">
+          <div class="ticker" id="d-ticker"></div>
+          <div class="name" id="d-name"></div>
+          <dl class="ids" id="d-ids"></dl>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" id="btn-chart">View chart</button>
+            <button class="btn" type="button" id="btn-clear">Change</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
